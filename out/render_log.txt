@@ -1,5 +1,15 @@
-cut1: image=pollinations, voice=no
-cut2: image=fallback, voice=no
-cut3: image=fallback, voice=no
-cut4: image=fallback, voice=yes
-cut5: image=fallback, voice=no
+cut01 image=pollinations voice=NONE sec=4.0 sub=
+cut02 image=reused-previous (zoompan) voice=ko-KR-SunHiNeural sec=4.0 sub=여기가… 언니가 쓰던 방.
+cut03 image=pollinations voice=NONE sec=4.0 sub=
+cut04 image=reused-previous (zoompan) voice=ko-KR-SunHiNeural sec=4.0 sub=이건… 언니 일기?
+cut05 image=pollinations voice=NONE sec=4.0 sub=
+cut06 image=reused-previous (zoompan) voice=ko-KR-SunHiNeural sec=4.0 sub=오늘도 그 사람은 나를 모른 척했다.
+cut07 image=pollinations voice=ko-KR-SunHiNeural sec=4.0 sub=나는 아무에게도 말할 수 없다.
+cut08 image=reused-previous (zoompan) voice=ko-KR-SunHiNeural sec=4.0 sub=이 사람… 언니를 알고 있었어.
+cut09 image=pollinations voice=ko-KR-SunHiNeural sec=3.0 sub=죽은 언니의 이름으로 나는 이 집에 들어왔다.
+cut10 image=reused-previous (zoompan) voice=ko-KR-InJoonNeural sec=4.0 sub=거기서 뭐 하는 겁니까?
+cut11 image=pollinations voice=ko-KR-SunHiNeural sec=3.0 sub=… 아무것도 아니에요.
+cut12 image=reused-previous (zoompan) voice=ko-KR-InJoonNeural sec=4.0 sub=그 일기, 어디서 났죠?
+cut13 image=pollinations voice=ko-KR-SunHiNeural sec=4.0 sub=언니가 남긴 거예요.
+cut14 image=reused-previous (zoompan) voice=ko-KR-SunHiNeural sec=5.0 sub=그리고 그 일기는… 언니가 아니라 나를 쓰고 있었어요.
+voice failures: 0
