@@ -1,0 +1,42 @@
+{
+  "title": "언니의 신부",
+  "episode": 1,
+  "scene_name": "서재",
+  "cuts": [
+    {
+      "cut": 1,
+      "sec": 3,
+      "prompt": "Vertical 9:16 cinematic still, luxurious Korean mansion study at late afternoon, tall wooden bookshelves, warm light through a window",
+      "subtitle": "",
+      "narration": ""
+    },
+    {
+      "cut": 2,
+      "sec": 3,
+      "prompt": "Vertical 9:16 close-up, a woman's hand opening an old wooden desk drawer, a worn leather diary inside",
+      "subtitle": "언니 일기…?",
+      "narration": ""
+    },
+    {
+      "cut": 3,
+      "sec": 4,
+      "prompt": "Vertical 9:16 close-up of handwritten diary pages in ink, soft lamplight",
+      "subtitle": "오늘도 그 사람은 나를 모른 척했다.",
+      "narration": ""
+    },
+    {
+      "cut": 4,
+      "sec": 4,
+      "prompt": "Vertical 9:16 medium shot, a young Korean woman's shocked face, eyes wide, uncertain gaze",
+      "subtitle": "죽은 언니의 이름으로 살아가는 나",
+      "narration": "죽은 언니의 이름으로 살아가는 나."
+    },
+    {
+      "cut": 5,
+      "sec": 2,
+      "prompt": "Vertical 9:16 dark hallway, a door handle slowly turning",
+      "subtitle": "",
+      "narration": ""
+    }
+  ]
+}
