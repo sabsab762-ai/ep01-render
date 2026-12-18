@@ -1,67 +1,119 @@
-import json, os, subprocess, asyncio, urllib.parse, requests
+import json, os, glob, time, random, asyncio, subprocess, sys, shutil, urllib.parse
+import requests
+import edge_tts
 
-W, H = 1080, 1920
-FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+W, H, FPS = 1080, 1920, 24
 os.makedirs("out/work", exist_ok=True)
 ep = json.load(open("script/ep01.json", encoding="utf-8"))
+PERSON = "same young Korean woman, late twenties, long black hair, beige silk blouse, same face in every shot, cinematic vertical 9:16"
+VOICE = {"D": ("ko-KR-SunHiNeural", "+0%"), "F": ("ko-KR-SunHiNeural", "-5%"), "M": ("ko-KR-InJoonNeural", "+0%")}
+ALT = ["ko-KR-InJoonNeural", "ko-KR-SunHiNeural", "ko-KR-HyunsuMultilingualNeural"]
+FONTS = glob.glob("/usr/share/fonts/**/NotoSansCJK*Bold*.ttc", recursive=True) + glob.glob("/usr/share/fonts/**/NotoSansCJK*.ttc", recursive=True)
+if not FONTS:
+    sys.exit("no Noto CJK font found")
+FONT = FONTS[0]
+print("font:", FONT, flush=True)
+log, bad, clips = [], [], []
+prev_img = None
 
 def run(cmd):
-    print("$", " ".join(cmd), flush=True)
+    print("$", " ".join(cmd)[:300], flush=True)
     subprocess.run(cmd, check=True)
 
-def escape_text(s):
-    return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'").replace(",", "\\,")
-
-async def tts(text, path):
-    import edge_tts
-    await edge_tts.Communicate(text, "ko-KR-SunHiNeural").save(path)
+async def voice(text, spk, path):
+    primary, rate = VOICE.get(spk, VOICE["D"])
+    cands = [(primary, rate)] + [(v, rate) for v in ALT if v != primary]
+    last = ""
+    for v, r in cands:
+        for i in range(5):
+            try:
+                await edge_tts.Communicate(text, v, rate=r).save(path)
+                if os.path.getsize(path) > 500:
+                    return v
+                last = v + " empty file"
+            except Exception as e:
+                last = f"{v} try {i+1}: {type(e).__name__}: {e}"
+                print(last, flush=True)
+            await asyncio.sleep(3)
+    raise RuntimeError(last)
 
 def image(prompt, path):
-    url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt) + f"?width={W}&height={H}&nologo=true"
-    try:
-        r = requests.get(url, timeout=120)
-        r.raise_for_status()
-        if not r.headers.get("content-type", "").startswith("image"):
-            raise RuntimeError("not image: " + r.headers.get("content-type", ""))
-        open(path, "wb").write(r.content)
-        return "pollinations"
-    except Exception as e:
-        print("image fallback:", e, flush=True)
-        run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=0x202030:s={W}x{H}", "-frames:v", "1", path])
-        return "fallback"
+    for i in range(5):
+        seed = random.randint(1, 999999)
+        url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(PERSON + ". " + prompt)
+               + f"?width={W}&height={H}&nologo=true&model=flux&seed={seed}")
+        try:
+            r = requests.get(url, timeout=180)
+            ct = r.headers.get("content-type", "")
+            if r.status_code == 200 and ct.startswith("image") and len(r.content) > 5000:
+                open(path, "wb").write(r.content)
+                return "pollinations"
+            last = f"status {r.status_code} {ct} {len(r.content)} bytes"
+        except Exception as e:
+            last = f"{type(e).__name__}: {e}"
+        print("image try", i + 1, last, flush=True)
+        time.sleep(8)
+    return None
 
-clips = []
-log = []
-for c in ep["cuts"]:
-    n = c["cut"]
-    base = f"out/work/cut{n}"
-    sec = float(c["sec"])
-    text = c.get("narration") or ""
-    if text:
-        asyncio.run(tts(text, base + ".mp3"))
-        audio = base + ".mp3"
-    else:
-        audio = None
-    src = image(c["prompt"], base + ".jpg")
-    log.append(f"cut{n}: image={src}, voice={'yes' if audio else 'no'}")
-    sub = c.get("subtitle") or ""
-    vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+def clip(n, sec, img, vo, sub, out):
+    frames = int(round(sec * FPS))
+    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+          f"zoompan=z='min(zoom+0.0008,1.12)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}")
     if sub:
-        vf += f",drawtext=fontfile={FONT}:text='{escape_text(sub)}':fontcolor=white:fontsize=64:borderw=4:bordercolor=black:x=(w-text_w)/2:y=h*0.8"
-    out = base + ".mp4"
-    cmd = ["ffmpeg", "-y", "-loop", "1", "-t", str(sec), "-i", base + ".jpg"]
-    if audio:
-        cmd += ["-i", audio, "-shortest", "-c:a", "aac", "-af", "apad"]
-    else:
-        cmd += ["-f", "lavfi", "-t", str(sec), "-i", "anullsrc=r=24000:cl=mono", "-c:a", "aac"]
-    cmd += ["-vf", vf, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "24", "-t", str(sec), "-shortest", out]
-    run(cmd)
-    clips.append(out)
+        sf = f"out/work/sub{n:02d}.txt"
+        open(sf, "w", encoding="utf-8").write(sub)
+        vf += f",drawtext=fontfile={FONT}:textfile={sf}:fontcolor=white:fontsize=64:borderw=4:bordercolor=black:x=(w-text_w)/2:y=h*0.78"
+    vf += ",format=yuv420p"
+    a_src = ["-i", vo] if vo else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+    fc = f"[0:v]{vf}[v];[1:a]apad,atrim=duration={sec}[a]"
+    run(["ffmpeg", "-y", "-i", img] + a_src + ["-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+         "-t", str(sec), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
+         "-c:a", "aac", "-ar", "44100", "-ac", "2", out])
 
+async def main():
+    global prev_img
+    for c in ep["cuts"]:
+        n, sec = c["cut"], float(c["sec"])
+        base = f"out/work/cut{n:02d}"
+        img_src = image(c["prompt"], base + ".jpg")
+        if img_src:
+            prev_img = base + ".jpg"
+        elif prev_img:
+            shutil.copy(prev_img, base + ".jpg")
+            img_src = "reused-previous (zoompan)"
+        else:
+            run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=0x202030:s={W}x{H}", "-frames:v", "1", base + ".jpg"])
+            img_src = "dark-card"
+        vo, vname = None, "NONE"
+        if c.get("narration"):
+            try:
+                vname = await voice(c["narration"], c.get("speaker"), base + ".mp3")
+                vo = base + ".mp3"
+            except Exception as e:
+                bad.append(f"cut{n:02d} voice: {e}")
+                vname = "FAILED"
+        log.append(f"cut{n:02d} image={img_src} voice={vname} sec={sec} sub={c.get('subtitle','')}")
+        out = base + ".mp4"
+        clip(n, sec, base + ".jpg", vo, c.get("subtitle", ""), out)
+        clips.append(out)
+        time.sleep(3)
+
+asyncio.run(main())
 with open("out/work/list.txt", "w") as f:
     for p in clips:
-        f.write(f"file '{os.path.basename(p)}'\n".replace("file 'out/work/", "file '"))
-run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "out/work/list.txt", "-c", "copy", "out/ep01.mp4"])
-open("out/render_log.txt", "w").write("\n".join(log) + "\n")
-print("\n".join(log))
-print("done: out/ep01.mp4", os.path.getsize("out/ep01.mp4"), "bytes")
+        f.write("file '" + os.path.basename(p) + "'\n")
+run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "out/work/list.txt", "-c", "copy", "out/work/video_voice.mp4"])
+total = sum(float(c["sec"]) for c in ep["cuts"])
+run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=110:duration={total}", "-f", "lavfi", "-i", f"sine=frequency=165:duration={total}",
+     "-filter_complex", f"[0][1]amix=inputs=2,lowpass=f=600,volume=0.5,afade=t=in:d=2,afade=t=out:st={total-3}:d=3[a]",
+     "-map", "[a]", "-ac", "2", "-ar", "44100", "out/work/bgm.wav"])
+run(["ffmpeg", "-y", "-i", "out/work/video_voice.mp4", "-i", "out/work/bgm.wav",
+     "-filter_complex", "[0:a]volume=1[v];[1:a]volume=0.1[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
+     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "out/ep01.mp4"])
+log.append("voice failures: " + str(len(bad)))
+log += bad
+open("out/render_log.txt", "w", encoding="utf-8").write("\n".join(log) + "\n")
+print("\n".join(log), flush=True)
+print("ep01.mp4 bytes:", os.path.getsize("out/ep01.mp4"), flush=True)
+if bad:
+    sys.exit("voice failed: " + "; ".join(bad))
