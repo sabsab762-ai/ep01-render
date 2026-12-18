@@ -1,0 +1,5 @@
+cut1: image=pollinations, voice=no
+cut2: image=fallback, voice=no
+cut3: image=fallback, voice=no
+cut4: image=fallback, voice=yes
+cut5: image=fallback, voice=no
