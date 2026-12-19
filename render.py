@@ -48,7 +48,7 @@ async def voice(text, spk, path):
     raise RuntimeError(last)
 
 def image(prompt, path, who=(), seed_base=None, w=W, h=H):
-    for i in range(5):
+    for i in range(9):
         seed = (seed_base + i) if seed_base is not None else random.randint(1, 999999)
         url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(who_text(who) + " " + prompt + " " + STYLE)
                + f"?width={w}&height={h}&nologo=true&model=flux&seed={seed}")
@@ -62,7 +62,7 @@ def image(prompt, path, who=(), seed_base=None, w=W, h=H):
         except Exception as e:
             last = f"{type(e).__name__}: {e}"
         print("image try", i + 1, last, flush=True)
-        time.sleep(8)
+        time.sleep(16)
     return None
 
 def clip(n, sec, img, vo, sub, out):
@@ -95,7 +95,7 @@ def make_sheets():
             log.append(f"sheet {k}_{name} = {r}")
             if r:
                 files.append(path)
-            time.sleep(2)
+            time.sleep(16)
         if len(files) == 4:
             cmd = ["ffmpeg", "-y"]
             for f in files:
@@ -135,7 +135,7 @@ async def main():
         out = base + ".mp4"
         clip(n, sec, base + ".jpg", vo, c.get("subtitle", ""), out)
         clips.append(out)
-        time.sleep(3)
+        time.sleep(16)
 
 asyncio.run(main())
 with open("out/work/list.txt", "w") as f:
