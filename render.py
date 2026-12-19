@@ -94,7 +94,7 @@ def make_sheets():
         files = []
         for name, p in views:
             path = f"out/sheets/{k}_{name}.jpg"
-            r = image(p, path, who=[k], seed_base=CHAR[k]["seed"], w=768, h=1152)
+            r = "existing" if (os.path.exists(path) and os.path.getsize(path) > 5000) else image(p, path, who=[k], seed_base=CHAR[k]["seed"], w=768, h=1152)
             log.append(f"sheet {k}_{name} = {r}")
             if r:
                 files.append(path)
@@ -103,8 +103,8 @@ def make_sheets():
             cmd = ["ffmpeg", "-y"]
             for f in files:
                 cmd += ["-i", f]
-            fc = ("[0:v]crop=768:900:0:0[a];[1:v]crop=768:900:0:170[b];"
-                  "[2:v]crop=768:900:0:170[c];[3:v]crop=768:900:0:170[d];[a][b][c][d]hstack=inputs=4")
+            fc = ("[0:v]scale=768:1152,crop=768:900:0:0[a];[1:v]scale=768:1152,crop=768:900:0:170[b];"
+                  "[2:v]scale=768:1152,crop=768:900:0:170[c];[3:v]scale=768:1152,crop=768:900:0:170[d];[a][b][c][d]hstack=inputs=4")
             cmd += ["-filter_complex", fc, f"out/sheets/{k}_SHEET.jpg"]
             try:
                 run(cmd)
