@@ -5,26 +5,28 @@
  "cuts": [
   {
    "cut": 1,
-   "sec": 4,
-   "prompt": "close-up of a woman's hand with a thin gold ring pushing open a heavy dark wooden study door, grand Korean mansion interior",
+   "sec": 5,
+   "prompt": "standing hesitantly at a closed wooden study door, hand hovering near the handle, medium shot, cold fluorescent light",
+   "speaker": "F",
+   "narration": "언니 방은… 아직.",
+   "subtitle": "언니 방은… 아직.",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 2,
+   "sec": 5,
+   "prompt": "first-person view of a pale female hand gripping a brass door handle, door opening into darkness, light spilling through",
    "speaker": null,
    "narration": "",
    "subtitle": "",
    "who": []
   },
   {
-   "cut": 2,
-   "sec": 4,
-   "prompt": "wide shot of a quiet grand study at late afternoon, tall bookshelves, a wooden desk by the window, warm dust-filled light, no people",
-   "speaker": "F",
-   "narration": "여기가… 언니가 쓰던 방.",
-   "subtitle": "여기가… 언니가 쓰던 방.",
-   "who": []
-  },
-  {
    "cut": 3,
-   "sec": 4,
-   "prompt": "medium shot from behind, a woman in a cream blouse walking slowly toward the wooden desk, fingertips trailing along its edge",
+   "sec": 5,
+   "prompt": "one step inside a quiet home study, wide shot, desk lamp, tall bookshelves, dust floating in lamp light",
    "speaker": null,
    "narration": "",
    "subtitle": "",
@@ -34,102 +36,100 @@
   },
   {
    "cut": 4,
-   "sec": 4,
-   "prompt": "close-up of a desk drawer sliding open, an old worn leather diary lying inside, dim light",
+   "sec": 5,
+   "prompt": "close-up of a hand wiping dust off a wooden desk, a stopped analog desk clock beside it, lamp light",
    "speaker": "F",
-   "narration": "이건… 언니 일기?",
-   "subtitle": "이건… 언니 일기?",
+   "narration": "시간이, 여기만 멈췄네.",
+   "subtitle": "시간이, 여기만 멈췄네.",
    "who": []
   },
   {
    "cut": 5,
-   "sec": 4,
-   "prompt": "close-up of an old leather diary cover, dust brushed off by a hand, shallow focus",
+   "sec": 5,
+   "prompt": "fingertips tracing book spines on a tall bookshelf, searching expression, medium shot, dim study",
+   "speaker": null,
+   "narration": "",
+   "subtitle": "",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 6,
+   "sec": 5,
+   "prompt": "close-up of a gap on a bookshelf where one book is missing, corner of a hidden old notebook behind the books, hand stopped mid-air",
+   "speaker": "F",
+   "narration": "…이건 뭐야.",
+   "subtitle": "…이건 뭐야.",
+   "who": []
+  },
+  {
+   "cut": 7,
+   "sec": 5,
+   "prompt": "close-up of hands pulling an old leather diary with a strap from behind books",
    "speaker": null,
    "narration": "",
    "subtitle": "",
    "who": []
   },
   {
-   "cut": 6,
-   "sec": 4,
-   "prompt": "close-up of a diary opened on the desk, handwritten ink lines, soft lamplight",
-   "speaker": "D",
-   "narration": "오늘도 그 사람은 나를 모른 척했다.",
-   "subtitle": "오늘도 그 사람은 나를 모른 척했다.",
-   "who": []
-  },
-  {
-   "cut": 7,
-   "sec": 4,
-   "prompt": "close-up of a handwritten diary page, ink strokes, a page turning",
-   "speaker": "D",
-   "narration": "나는 아무에게도 말할 수 없다.",
-   "subtitle": "나는 아무에게도 말할 수 없다.",
-   "who": []
-  },
-  {
    "cut": 8,
-   "sec": 4,
-   "prompt": "close-up of the woman's face, eyes widening in shock while reading, soft lamplight",
+   "sec": 5,
+   "prompt": "holding an old diary against her chest, eyes reddening, close-up, desk lamp light",
    "speaker": "F",
-   "narration": "이 사람… 언니를 알고 있었어.",
-   "subtitle": "이 사람… 언니를 알고 있었어.",
+   "narration": "언니 글씨야.",
+   "subtitle": "언니 글씨야.",
    "who": [
     "heroine"
    ]
   },
   {
    "cut": 9,
-   "sec": 3,
-   "prompt": "medium shot of the woman sitting at the desk, pale face, diary pages in her lap",
-   "speaker": "F",
-   "narration": "죽은 언니의 이름으로 나는 이 집에 들어왔다.",
-   "subtitle": "죽은 언니의 이름으로 나는 이 집에 들어왔다.",
-   "who": [
-    "heroine"
-   ]
+   "sec": 5,
+   "prompt": "extreme close-up of an open diary first page, blurred handwritten texture, no readable text, warm lamp light",
+   "speaker": "D",
+   "narration": "이 일기를 읽는 게 너라면, 미안해.",
+   "subtitle": "이 일기를 읽는 게 너라면, 미안해.",
+   "who": []
   },
   {
    "cut": 10,
-   "sec": 4,
-   "prompt": "tall man standing in the study doorway, backlit from the hallway, unreadable expression",
-   "speaker": "M",
-   "narration": "거기서 뭐 하는 겁니까?",
-   "subtitle": "거기서 뭐 하는 겁니까?",
+   "sec": 5,
+   "prompt": "sitting at the desk reading the diary, biting her lip, medium shot, lamp light",
+   "speaker": "F",
+   "narration": "미안하다는 말부터… 왜.",
+   "subtitle": "미안하다는 말부터… 왜.",
    "who": [
-    "man"
+    "heroine"
    ]
   },
   {
    "cut": 11,
-   "sec": 3,
-   "prompt": "the woman turning toward the doorway, startled, diary held tight to her chest",
-   "speaker": "F",
-   "narration": "… 아무것도 아니에요.",
-   "subtitle": "… 아무것도 아니에요.",
-   "who": [
-    "heroine"
-   ]
+   "sec": 5,
+   "prompt": "close-up of diary pages with a torn-out page stub, blurred handwriting texture",
+   "speaker": null,
+   "narration": "",
+   "subtitle": "",
+   "who": []
   },
   {
    "cut": 12,
-   "sec": 4,
-   "prompt": "close-up of the man's eyes narrowing, shadow falling across his face",
-   "speaker": "M",
-   "narration": "그 일기, 어디서 났죠?",
-   "subtitle": "그 일기, 어디서 났죠?",
+   "sec": 5,
+   "prompt": "writing in a diary at the same desk, smiling, warm daylight, flashback",
+   "speaker": "D",
+   "narration": "비밀 일기니까, 보면 안 돼?",
+   "subtitle": "비밀 일기니까, 보면 안 돼?",
    "who": [
-    "man"
+    "sister"
    ]
   },
   {
    "cut": 13,
-   "sec": 4,
-   "prompt": "the woman slowly closing the diary, calm face but frightened eyes",
+   "sec": 5,
+   "prompt": "close-up, holding back tears, diary open in her hands, winter tone",
    "speaker": "F",
-   "narration": "언니가 남긴 거예요.",
-   "subtitle": "언니가 남긴 거예요.",
+   "narration": "봤어. 미안해, 언니.",
+   "subtitle": "봤어. 미안해, 언니.",
    "who": [
     "heroine"
    ]
@@ -137,10 +137,10 @@
   {
    "cut": 14,
    "sec": 5,
-   "prompt": "final wide shot, the diary hidden back in the drawer, study in dim light, ominous mood, no people",
-   "speaker": "F",
-   "narration": "그리고 그 일기는… 언니가 아니라 나를 쓰고 있었어요.",
-   "subtitle": "그리고 그 일기는… 언니가 아니라 나를 쓰고 있었어요.",
+   "prompt": "close-up of the last diary page, blurred handwriting, fading dark at the edges",
+   "speaker": "D",
+   "narration": "내 신랑한테, 꼭 전해줘.",
+   "subtitle": "내 신랑한테, 꼭 전해줘.",
    "who": []
   }
  ]

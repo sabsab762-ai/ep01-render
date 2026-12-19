@@ -5,14 +5,17 @@ import edge_tts
 W, H, FPS = 1080, 1920, 24
 os.makedirs("out/work", exist_ok=True)
 ep = json.load(open("ep01_v3.json", encoding="utf-8"))
-STYLE = "cinematic Korean drama still, vertical 9:16, soft natural light, shallow depth of field, realistic photo"
+STYLE = "cinematic realism, muted winter colors, vertical 9:16, shallow depth of field, realistic photo, no watermark, no text"
 CHAR = {
-    "heroine": {"seed": 1101, "face": "young Korean woman in her late twenties, oval face, soft jawline, large dark brown eyes with a slightly sad gaze, straight nose, small lips, fair skin, a tiny mole under the left eye",
-                "hair": "long straight black hair with side-swept bangs, past the shoulders",
-                "outfit": "cream silk blouse with a soft bow collar, charcoal pencil skirt, thin gold necklace"},
-    "man": {"seed": 2202, "face": "tall Korean man in his early thirties, sharp jawline, narrow dark eyes, straight eyebrows, pale skin, cold unreadable expression",
-            "hair": "short neat black hair swept back",
-            "outfit": "tailored black suit, white shirt, dark grey tie"},
+    "heroine": {"seed": 1101, "face": "Korean woman in her late twenties, pale skin, defined eyes with slight dark circles, small mole under her left eye, soft pink lips, slim build, restrained grief",
+                "hair": "long straight black hair tied low at the nape",
+                "outfit": "loose gray knit sweater and black slacks"},
+    "sister": {"seed": 1101, "face": "Korean woman in her late twenties with the same face as her twin, clear pale skin, gentle smiling eyes, soft coral lips, no mole, warm and bright expression",
+               "hair": "long straight black hair worn loose over the shoulders",
+               "outfit": "cream cardigan, small pearl earring on the right ear"},
+    "man": {"seed": 2202, "face": "Korean man in his early thirties, tired expression, quiet and guilt-ridden, faint ring mark on left ring finger",
+            "hair": "neat black hair",
+            "outfit": "black coat"},
 }
 def who_text(keys):
     return " ".join(CHAR[k]["face"] + ", " + CHAR[k]["hair"] + ", wearing " + CHAR[k]["outfit"] + "." for k in keys if k in CHAR)
@@ -67,7 +70,7 @@ def image(prompt, path, who=(), seed_base=None, w=W, h=H):
 
 def clip(n, sec, img, vo, sub, out):
     frames = int(round(sec * FPS))
-    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+    vf = (f"crop=iw:ih*0.92:0:0,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
           f"zoompan=z='min(zoom+0.0008,1.12)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}")
     if sub:
         sf = f"out/work/sub{n:02d}.txt"
@@ -100,7 +103,9 @@ def make_sheets():
             cmd = ["ffmpeg", "-y"]
             for f in files:
                 cmd += ["-i", f]
-            cmd += ["-filter_complex", "hstack=inputs=4", f"out/sheets/{k}_SHEET.jpg"]
+            fc = ("[0:v]crop=768:900:0:0[a];[1:v]crop=768:900:0:170[b];"
+                  "[2:v]crop=768:900:0:170[c];[3:v]crop=768:900:0:170[d];[a][b][c][d]hstack=inputs=4")
+            cmd += ["-filter_complex", fc, f"out/sheets/{k}_SHEET.jpg"]
             try:
                 run(cmd)
                 log.append(f"sheet {k}_SHEET = composed")
