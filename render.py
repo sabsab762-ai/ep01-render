@@ -4,8 +4,18 @@ import edge_tts
 
 W, H, FPS = 1080, 1920, 24
 os.makedirs("out/work", exist_ok=True)
-ep = json.load(open("script/ep01.json", encoding="utf-8"))
-PERSON = "same young Korean woman, late twenties, long black hair, beige silk blouse, same face in every shot, cinematic vertical 9:16"
+ep = json.load(open("ep01_v3.json", encoding="utf-8"))
+STYLE = "cinematic Korean drama still, vertical 9:16, soft natural light, shallow depth of field, realistic photo"
+CHAR = {
+    "heroine": {"seed": 1101, "face": "young Korean woman in her late twenties, oval face, soft jawline, large dark brown eyes with a slightly sad gaze, straight nose, small lips, fair skin, a tiny mole under the left eye",
+                "hair": "long straight black hair with side-swept bangs, past the shoulders",
+                "outfit": "cream silk blouse with a soft bow collar, charcoal pencil skirt, thin gold necklace"},
+    "man": {"seed": 2202, "face": "tall Korean man in his early thirties, sharp jawline, narrow dark eyes, straight eyebrows, pale skin, cold unreadable expression",
+            "hair": "short neat black hair swept back",
+            "outfit": "tailored black suit, white shirt, dark grey tie"},
+}
+def who_text(keys):
+    return " ".join(CHAR[k]["face"] + ", " + CHAR[k]["hair"] + ", wearing " + CHAR[k]["outfit"] + "." for k in keys if k in CHAR)
 VOICE = {"D": ("ko-KR-SunHiNeural", "+0%"), "F": ("ko-KR-SunHiNeural", "-5%"), "M": ("ko-KR-InJoonNeural", "+0%")}
 ALT = ["ko-KR-InJoonNeural", "ko-KR-SunHiNeural", "ko-KR-HyunsuMultilingualNeural"]
 FONTS = glob.glob("/usr/share/fonts/**/NotoSansCJK*Bold*.ttc", recursive=True) + glob.glob("/usr/share/fonts/**/NotoSansCJK*.ttc", recursive=True)
@@ -37,11 +47,11 @@ async def voice(text, spk, path):
             await asyncio.sleep(3)
     raise RuntimeError(last)
 
-def image(prompt, path):
+def image(prompt, path, who=(), seed_base=None, w=W, h=H):
     for i in range(5):
-        seed = random.randint(1, 999999)
-        url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(PERSON + ". " + prompt)
-               + f"?width={W}&height={H}&nologo=true&model=flux&seed={seed}")
+        seed = (seed_base + i) if seed_base is not None else random.randint(1, 999999)
+        url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(who_text(who) + " " + prompt + " " + STYLE)
+               + f"?width={w}&height={h}&nologo=true&model=flux&seed={seed}")
         try:
             r = requests.get(url, timeout=180)
             ct = r.headers.get("content-type", "")
@@ -70,12 +80,27 @@ def clip(n, sec, img, vo, sub, out):
          "-t", str(sec), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
          "-c:a", "aac", "-ar", "44100", "-ac", "2", out])
 
+def make_sheets():
+    os.makedirs("out/sheets", exist_ok=True)
+    gray = "neutral mid-gray studio backdrop, soft even studio lighting, no text"
+    for k in CHAR:
+        views = [("face", "extreme close-up portrait of the face, slight natural expression, mouth slightly open, " + gray),
+                 ("front", "full-body front view, head cropped out of frame at the neck, standing straight, " + gray),
+                 ("side", "full-body side view, head cropped out of frame at the neck, " + gray),
+                 ("back", "full-body back view, head cropped out of frame at the neck, " + gray)]
+        for name, p in views:
+            r = image(p, f"out/sheets/{k}_{name}.jpg", who=[k], seed_base=CHAR[k]["seed"], w=1024, h=1024 if name == "face" else 1536)
+            log.append(f"sheet {k}_{name} = {r}")
+            time.sleep(2)
+
 async def main():
     global prev_img
+    make_sheets()
     for c in ep["cuts"]:
         n, sec = c["cut"], float(c["sec"])
         base = f"out/work/cut{n:02d}"
-        img_src = image(c["prompt"], base + ".jpg")
+        who = c.get("who", [])
+        img_src = image(c["prompt"], base + ".jpg", who=who, seed_base=(CHAR[who[0]]["seed"] if who and who[0] in CHAR else None))
         if img_src:
             prev_img = base + ".jpg"
         elif prev_img:
