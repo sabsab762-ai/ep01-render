@@ -82,16 +82,30 @@ def clip(n, sec, img, vo, sub, out):
 
 def make_sheets():
     os.makedirs("out/sheets", exist_ok=True)
-    gray = "neutral mid-gray studio backdrop, soft even studio lighting, no text"
+    gray = "plain neutral mid-gray studio backdrop, soft even studio lighting, photo, no text"
     for k in CHAR:
-        views = [("face", "extreme close-up portrait of the face, slight natural expression, mouth slightly open, " + gray),
-                 ("front", "full-body front view, head cropped out of frame at the neck, standing straight, " + gray),
-                 ("side", "full-body side view, head cropped out of frame at the neck, " + gray),
-                 ("back", "full-body back view, head cropped out of frame at the neck, " + gray)]
+        views = [("face", "head and shoulders close-up portrait, chest up, collar visible, slight natural expression, lips slightly parted, looking at camera, " + gray),
+                 ("front", "full-body front view, standing straight, arms relaxed, the head is cropped out of frame at the neck, " + gray),
+                 ("side", "full-body side view, the head is cropped out of frame at the neck, " + gray),
+                 ("back", "full-body three-quarter back view, the head is cropped out of frame at the neck, " + gray)]
+        files = []
         for name, p in views:
-            r = image(p, f"out/sheets/{k}_{name}.jpg", who=[k], seed_base=CHAR[k]["seed"], w=1024, h=1024 if name == "face" else 1536)
+            path = f"out/sheets/{k}_{name}.jpg"
+            r = image(p, path, who=[k], seed_base=CHAR[k]["seed"], w=768, h=1152)
             log.append(f"sheet {k}_{name} = {r}")
+            if r:
+                files.append(path)
             time.sleep(2)
+        if len(files) == 4:
+            cmd = ["ffmpeg", "-y"]
+            for f in files:
+                cmd += ["-i", f]
+            cmd += ["-filter_complex", "hstack=inputs=4", f"out/sheets/{k}_SHEET.jpg"]
+            try:
+                run(cmd)
+                log.append(f"sheet {k}_SHEET = composed")
+            except Exception as e:
+                log.append(f"sheet {k}_SHEET = FAILED {e}")
 
 async def main():
     global prev_img
