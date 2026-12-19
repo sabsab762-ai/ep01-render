@@ -2,24 +2,29 @@ sheet heroine_face = pollinations
 sheet heroine_front = pollinations
 sheet heroine_side = pollinations
 sheet heroine_back = pollinations
-sheet heroine_SHEET = composed
+sheet heroine_SHEET = FAILED Command '['ffmpeg', '-y', '-i', 'out/sheets/heroine_face.jpg', '-i', 'out/sheets/heroine_front.jpg', '-i', 'out/sheets/heroine_side.jpg', '-i', 'out/sheets/heroine_back.jpg', '-filter_complex', '[0:v]crop=768:900:0:0[a];[1:v]crop=768:900:0:170[b];[2:v]crop=768:900:0:170[c];[3:v]crop=768:900:0:170[d];[a][b][c][d]hstack=inputs=4', 'out/sheets/heroine_SHEET.jpg']' returned non-zero exit status 234.
+sheet sister_face = pollinations
+sheet sister_front = pollinations
+sheet sister_side = pollinations
+sheet sister_back = pollinations
+sheet sister_SHEET = FAILED Command '['ffmpeg', '-y', '-i', 'out/sheets/sister_face.jpg', '-i', 'out/sheets/sister_front.jpg', '-i', 'out/sheets/sister_side.jpg', '-i', 'out/sheets/sister_back.jpg', '-filter_complex', '[0:v]crop=768:900:0:0[a];[1:v]crop=768:900:0:170[b];[2:v]crop=768:900:0:170[c];[3:v]crop=768:900:0:170[d];[a][b][c][d]hstack=inputs=4', 'out/sheets/sister_SHEET.jpg']' returned non-zero exit status 234.
 sheet man_face = pollinations
 sheet man_front = pollinations
 sheet man_side = pollinations
 sheet man_back = pollinations
-sheet man_SHEET = composed
-cut01 image=pollinations voice=NONE sec=4.0 sub=
-cut02 image=pollinations voice=ko-KR-SunHiNeural sec=4.0 sub=여기가… 언니가 쓰던 방.
-cut03 image=pollinations voice=NONE sec=4.0 sub=
-cut04 image=pollinations voice=ko-KR-SunHiNeural sec=4.0 sub=이건… 언니 일기?
-cut05 image=pollinations voice=NONE sec=4.0 sub=
-cut06 image=pollinations voice=ko-KR-SunHiNeural sec=4.0 sub=오늘도 그 사람은 나를 모른 척했다.
-cut07 image=pollinations voice=ko-KR-SunHiNeural sec=4.0 sub=나는 아무에게도 말할 수 없다.
-cut08 image=pollinations voice=ko-KR-SunHiNeural sec=4.0 sub=이 사람… 언니를 알고 있었어.
-cut09 image=pollinations voice=ko-KR-SunHiNeural sec=3.0 sub=죽은 언니의 이름으로 나는 이 집에 들어왔다.
-cut10 image=pollinations voice=ko-KR-InJoonNeural sec=4.0 sub=거기서 뭐 하는 겁니까?
-cut11 image=pollinations voice=ko-KR-SunHiNeural sec=3.0 sub=… 아무것도 아니에요.
-cut12 image=pollinations voice=ko-KR-InJoonNeural sec=4.0 sub=그 일기, 어디서 났죠?
-cut13 image=pollinations voice=ko-KR-SunHiNeural sec=4.0 sub=언니가 남긴 거예요.
-cut14 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=그리고 그 일기는… 언니가 아니라 나를 쓰고 있었어요.
+sheet man_SHEET = FAILED Command '['ffmpeg', '-y', '-i', 'out/sheets/man_face.jpg', '-i', 'out/sheets/man_front.jpg', '-i', 'out/sheets/man_side.jpg', '-i', 'out/sheets/man_back.jpg', '-filter_complex', '[0:v]crop=768:900:0:0[a];[1:v]crop=768:900:0:170[b];[2:v]crop=768:900:0:170[c];[3:v]crop=768:900:0:170[d];[a][b][c][d]hstack=inputs=4', 'out/sheets/man_SHEET.jpg']' returned non-zero exit status 234.
+cut01 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=언니 방은… 아직.
+cut02 image=pollinations voice=NONE sec=5.0 sub=
+cut03 image=pollinations voice=NONE sec=5.0 sub=
+cut04 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=시간이, 여기만 멈췄네.
+cut05 image=pollinations voice=NONE sec=5.0 sub=
+cut06 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=…이건 뭐야.
+cut07 image=pollinations voice=NONE sec=5.0 sub=
+cut08 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=언니 글씨야.
+cut09 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=이 일기를 읽는 게 너라면, 미안해.
+cut10 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=미안하다는 말부터… 왜.
+cut11 image=pollinations voice=NONE sec=5.0 sub=
+cut12 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=비밀 일기니까, 보면 안 돼?
+cut13 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=봤어. 미안해, 언니.
+cut14 image=pollinations voice=ko-KR-SunHiNeural sec=5.0 sub=내 신랑한테, 꼭 전해줘.
 voice failures: 0
