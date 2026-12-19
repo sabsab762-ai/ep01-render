@@ -3,7 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [render.py, script/**]
+    paths: [render.py, ep01_v3.json, script/**]
+concurrency:
+  group: render
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -24,4 +27,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add out/
           git commit -m "render output" || echo "nothing to commit"
-          git push
+          git pull --rebase origin main && git push
