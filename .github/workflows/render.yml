@@ -19,6 +19,8 @@ jobs:
       - name: Install Python packages
         run: pip install edge-tts requests
       - name: Render episode
+        env:
+          POLL_KEY: ${{ secrets.POLL_KEY }}
         run: python render.py
       - name: Commit output
         if: always()
