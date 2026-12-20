@@ -5,7 +5,9 @@ import edge_tts
 W, H, FPS = 1080, 1920, 24
 os.makedirs("out/work", exist_ok=True)
 ep = json.load(open("ep01_v3.json", encoding="utf-8"))
-STYLE = "cinematic realism, muted winter colors, vertical 9:16, shallow depth of field, realistic photo, no watermark, no text"
+STYLE = "semi-realistic premium Korean webtoon illustration, soft cel shading, delicate clean linework, cinematic winter color grading, vertical 9:16, shallow depth of field, flawless beauty retouch, no watermark, no text"
+POLL_KEY = os.environ.get("POLL_KEY", "")
+POLL_MODEL = "tongyi-mai/z-image-turbo"
 CHAR = {
     "heroine": {"seed": 3303, "face": "stunningly beautiful glamorous Korean woman in her late twenties, small V-line face, flawless glossy porcelain skin, double eyelids, long dramatic lashes, vivid luminous golden-yellow eyes with a distinct concentric ring pattern in the irises, intense hypnotic gaze, small mole under her left eye, full glossy rose lips, voluptuous curvy hourglass figure with full bust and narrow waist, elegant poised expression",
                 "hair": "long glossy auburn strawberry-blonde hair in a single low braid over one shoulder, soft side bangs",
@@ -53,10 +55,14 @@ async def voice(text, spk, path):
 def image(prompt, path, who=(), seed_base=None, w=W, h=H):
     for i in range(9):
         seed = (seed_base + i) if seed_base is not None else random.randint(1, 999999)
-        url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(who_text(who) + " " + prompt + " " + STYLE)
-               + f"?width={w}&height={h}&nologo=true&model=flux&seed={seed}")
+        q = urllib.parse.quote(who_text(who) + " " + prompt + " " + STYLE)
+        if POLL_KEY:
+            if w * h > 1400000: w, h = 864, 1536
+            url = "https://gen.pollinations.ai/image/" + q + f"?width={w}&height={h}&nologo=true&model={urllib.parse.quote(POLL_MODEL, safe='')}&seed={seed}"
+        else:
+            url = "https://image.pollinations.ai/prompt/" + q + f"?width={w}&height={h}&nologo=true&model=flux&seed={seed}"
         try:
-            r = requests.get(url, timeout=180)
+            r = requests.get(url, timeout=180, headers=({"Authorization": "Bearer " + POLL_KEY} if POLL_KEY else {}))
             ct = r.headers.get("content-type", "")
             if r.status_code == 200 and ct.startswith("image") and len(r.content) > 5000:
                 open(path, "wb").write(r.content)
