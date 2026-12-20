@@ -1,0 +1,133 @@
+{
+ "title": "언니의 신부",
+ "episode": 2,
+ "scene": "전할 말",
+ "cuts": [
+  {
+   "cut": 1,
+   "sec": 7,
+   "prompt": "staring at last diary page in dim study at night, desk lamp, close-up",
+   "speaker": "F",
+   "narration": "전해줘… 뭘?",
+   "subtitle": "전해줘… 뭘?",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 2,
+   "sec": 6,
+   "prompt": "insert, flipping diary pages backward, torn page stub, blurred handwriting, no readable text",
+   "speaker": null,
+   "narration": "",
+   "subtitle": "",
+   "who": []
+  },
+  {
+   "cut": 3,
+   "sec": 7,
+   "prompt": "holding smartphone, finger frozen above call button, screen glow, close-up, no readable text on screen",
+   "speaker": "F",
+   "narration": "전화하면, 뭐라고 해.",
+   "subtitle": "전화하면, 뭐라고 해.",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 4,
+   "sec": 6,
+   "prompt": "drinking water in dark kitchen, winter night window, medium shot",
+   "speaker": null,
+   "narration": "",
+   "subtitle": "",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 5,
+   "sec": 7,
+   "prompt": "insert, diary pages with blurred date handwriting texture, warm lamp light, no readable text",
+   "speaker": "D",
+   "narration": "D-30. 드레스 골랐다.",
+   "subtitle": "D-30. 드레스 골랐다.",
+   "who": []
+  },
+  {
+   "cut": 6,
+   "sec": 6,
+   "prompt": "soft bitter smile reading diary, close-up, eyes wet",
+   "speaker": "F",
+   "narration": "언니는, 준비 다 했었네.",
+   "subtitle": "언니는, 준비 다 했었네.",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 7,
+   "sec": 7,
+   "prompt": "flashback, touching pearl earring in front of mirror, warm daylight, smiling",
+   "speaker": "D",
+   "narration": "이거, 그날 하려고 산 거야.",
+   "subtitle": "이거, 그날 하려고 산 거야.",
+   "who": [
+    "sister"
+   ]
+  },
+  {
+   "cut": 8,
+   "sec": 6,
+   "prompt": "opening desk drawer, small jewelry box inside, over-shoulder shot",
+   "speaker": null,
+   "narration": "",
+   "subtitle": "",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 9,
+   "sec": 6,
+   "prompt": "close-up, open jewelry box with a pair of pearl earrings, lamp light",
+   "speaker": "F",
+   "narration": "…아직 여기 있네.",
+   "subtitle": "…아직 여기 있네.",
+   "who": []
+  },
+  {
+   "cut": 10,
+   "sec": 7,
+   "prompt": "holding smartphone again, determined expression, close-up",
+   "speaker": "F",
+   "narration": "언니가 전해달랬으면, 전해야지.",
+   "subtitle": "언니가 전해달랬으면,\n전해야지.",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 11,
+   "sec": 8,
+   "prompt": "phone pressed to ear, listening, tense silence, close-up, dark room",
+   "speaker": "M",
+   "narration": "…여보세요.",
+   "subtitle": "…여보세요.",
+   "who": [
+    "heroine"
+   ]
+  },
+  {
+   "cut": 12,
+   "sec": 9,
+   "prompt": "lips parting to speak, eyes wet but no tears, extreme close-up",
+   "speaker": "F",
+   "narration": "저, 언니 동생이에요. 전할 말이 있어요.",
+   "subtitle": "저, 언니 동생이에요.\n전할 말이 있어요.",
+   "who": [
+    "heroine"
+   ]
+  }
+ ]
+}

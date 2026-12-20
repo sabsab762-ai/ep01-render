@@ -4,7 +4,7 @@ import edge_tts
 
 W, H, FPS = 1080, 1920, 24
 os.makedirs("out/work", exist_ok=True)
-ep = json.load(open("ep01_v3.json", encoding="utf-8"))
+ep = json.load(open("ep02.json", encoding="utf-8"))
 STYLE = "cinematic realism, muted winter colors, vertical 9:16, shallow depth of field, realistic photo, no watermark, no text"
 CHAR = {
     "heroine": {"seed": 1101, "face": "Korean woman in her late twenties, pale skin, defined eyes with slight dark circles, small mole under her left eye, soft pink lips, slim build, restrained grief",
@@ -114,7 +114,7 @@ def make_sheets():
 
 async def main():
     global prev_img
-    make_sheets()
+    pass
     for c in ep["cuts"]:
         n, sec = c["cut"], float(c["sec"])
         base = f"out/work/cut{n:02d}"
@@ -153,11 +153,11 @@ run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=110:duration={total}"
      "-map", "[a]", "-ac", "2", "-ar", "44100", "out/work/bgm.wav"])
 run(["ffmpeg", "-y", "-i", "out/work/video_voice.mp4", "-i", "out/work/bgm.wav",
      "-filter_complex", "[0:a]volume=1[v];[1:a]volume=0.1[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
-     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "out/ep01.mp4"])
+     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "out/ep02.mp4"])
 log.append("voice failures: " + str(len(bad)))
 log += bad
-open("out/render_log.txt", "w", encoding="utf-8").write("\n".join(log) + "\n")
+open("out/render_log_ep02.txt", "w", encoding="utf-8").write("\n".join(log) + "\n")
 print("\n".join(log), flush=True)
-print("ep01.mp4 bytes:", os.path.getsize("out/ep01.mp4"), flush=True)
+print("ep01.mp4 bytes:", os.path.getsize("out/ep02.mp4"), flush=True)
 if bad:
     sys.exit("voice failed: " + "; ".join(bad))
