@@ -9,10 +9,10 @@ STYLE = "semi-realistic premium Korean webtoon illustration, soft cel shading, d
 POLL_KEY = os.environ.get("POLL_KEY", "")
 POLL_MODEL = "tongyi-mai/z-image-turbo"
 CHAR = {
-    "heroine": {"seed": 3303, "face": "stunningly beautiful glamorous Korean woman in her late twenties, small V-line face, flawless glossy porcelain skin, double eyelids, long dramatic lashes, vivid luminous golden-yellow eyes with a distinct concentric ring pattern in the irises, intense hypnotic gaze, small mole under her left eye, full glossy rose lips, voluptuous curvy hourglass figure with full bust and narrow waist, elegant poised expression",
+    "heroine": {"seed": 3303, "face": "stunningly beautiful glamorous Korean woman in her late twenties, small V-line face, flawless glossy porcelain skin, double eyelids, long dramatic lashes, vivid luminous golden-yellow eyes with a faint subtle darker ring around the iris, natural catchlights, intense gaze, small mole under her left eye, full glossy rose lips, voluptuous curvy hourglass figure with full bust and narrow waist, elegant poised expression",
                 "hair": "long glossy auburn strawberry-blonde hair in a single low braid over one shoulder, soft side bangs",
                 "outfit": "fitted white collared blouse with a loose black necktie and black slacks"},
-    "sister": {"seed": 3303, "face": "stunningly beautiful glamorous Korean woman in her late twenties with the same face as her twin, small V-line face, flawless glossy porcelain skin, double eyelids, vivid luminous golden-yellow eyes with a distinct concentric ring pattern in the irises, gentle warm smile, no mole, soft coral lips, voluptuous curvy hourglass figure with full bust and narrow waist",
+    "sister": {"seed": 3303, "face": "stunningly beautiful glamorous Korean woman in her late twenties with the same face as her twin, small V-line face, flawless glossy porcelain skin, double eyelids, vivid luminous golden-yellow eyes with natural catchlights, gentle warm smile, no mole, soft coral lips, voluptuous curvy hourglass figure with full bust and narrow waist",
                "hair": "long glossy auburn strawberry-blonde hair worn loose over the shoulders",
                "outfit": "fitted cream cardigan, small pearl earring on the right ear"},
     "man": {"seed": 2202, "face": "handsome Korean man in his early thirties, tired expression, quiet and guilt-ridden, faint ring mark on left ring finger",
