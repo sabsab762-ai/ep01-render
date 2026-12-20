@@ -1,0 +1,15 @@
+cut01 image=pollinations voice=ko-KR-SunHiNeural sec=7.0 sub=전해줘… 뭘?
+cut02 image=pollinations voice=NONE sec=6.0 sub=
+cut03 image=pollinations voice=ko-KR-SunHiNeural sec=7.0 sub=전화하면, 뭐라고 해.
+cut04 image=pollinations voice=NONE sec=6.0 sub=
+cut05 image=pollinations voice=ko-KR-SunHiNeural sec=7.0 sub=D-30. 드레스 골랐다.
+cut06 image=pollinations voice=ko-KR-SunHiNeural sec=6.0 sub=언니는, 준비 다 했었네.
+cut07 image=pollinations voice=ko-KR-SunHiNeural sec=7.0 sub=이거, 그날 하려고 산 거야.
+cut08 image=pollinations voice=NONE sec=6.0 sub=
+cut09 image=pollinations voice=ko-KR-SunHiNeural sec=6.0 sub=…아직 여기 있네.
+cut10 image=pollinations voice=ko-KR-SunHiNeural sec=7.0 sub=언니가 전해달랬으면,
+전해야지.
+cut11 image=pollinations voice=ko-KR-InJoonNeural sec=8.0 sub=…여보세요.
+cut12 image=pollinations voice=ko-KR-SunHiNeural sec=9.0 sub=저, 언니 동생이에요.
+전할 말이 있어요.
+voice failures: 0
