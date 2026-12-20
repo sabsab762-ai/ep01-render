@@ -4,16 +4,16 @@ import edge_tts
 
 W, H, FPS = 1080, 1920, 24
 os.makedirs("out/work", exist_ok=True)
-ep = json.load(open("ep02.json", encoding="utf-8"))
+ep = json.load(open("ep01_v3.json", encoding="utf-8"))
 STYLE = "cinematic realism, muted winter colors, vertical 9:16, shallow depth of field, realistic photo, no watermark, no text"
 CHAR = {
-    "heroine": {"seed": 1101, "face": "Korean woman in her late twenties, pale skin, defined eyes with slight dark circles, small mole under her left eye, soft pink lips, slim build, restrained grief",
-                "hair": "long straight black hair tied low at the nape",
-                "outfit": "loose gray knit sweater and black slacks"},
-    "sister": {"seed": 1101, "face": "Korean woman in her late twenties with the same face as her twin, clear pale skin, gentle smiling eyes, soft coral lips, no mole, warm and bright expression",
-               "hair": "long straight black hair worn loose over the shoulders",
+    "heroine": {"seed": 3303, "face": "strikingly beautiful Korean woman in her late twenties, elegant refined face, flawless pale skin, large golden-yellow eyes with a calm enigmatic gaze, small mole under her left eye, soft rose lips, slim model-like figure, restrained grief",
+                "hair": "long auburn strawberry-blonde hair in a single low braid over one shoulder, soft side bangs",
+                "outfit": "white collared blouse with a loose black necktie and black slacks"},
+    "sister": {"seed": 3303, "face": "strikingly beautiful Korean woman in her late twenties with the same face as her twin, flawless pale skin, large golden-yellow eyes, gentle warm smile, no mole, soft coral lips, slim model-like figure",
+               "hair": "long auburn strawberry-blonde hair worn loose over the shoulders",
                "outfit": "cream cardigan, small pearl earring on the right ear"},
-    "man": {"seed": 2202, "face": "Korean man in his early thirties, tired expression, quiet and guilt-ridden, faint ring mark on left ring finger",
+    "man": {"seed": 2202, "face": "handsome Korean man in his early thirties, tired expression, quiet and guilt-ridden, faint ring mark on left ring finger",
             "hair": "neat black hair",
             "outfit": "black coat"},
 }
@@ -94,7 +94,7 @@ def make_sheets():
         files = []
         for name, p in views:
             path = f"out/sheets/{k}_{name}.jpg"
-            r = "existing" if (os.path.exists(path) and os.path.getsize(path) > 5000) else image(p, path, who=[k], seed_base=CHAR[k]["seed"], w=768, h=1152)
+            r = image(p, path, who=[k], seed_base=CHAR[k]["seed"], w=768, h=1152)
             log.append(f"sheet {k}_{name} = {r}")
             if r:
                 files.append(path)
@@ -114,7 +114,7 @@ def make_sheets():
 
 async def main():
     global prev_img
-    pass
+    make_sheets()
     for c in ep["cuts"]:
         n, sec = c["cut"], float(c["sec"])
         base = f"out/work/cut{n:02d}"
@@ -153,11 +153,11 @@ run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=110:duration={total}"
      "-map", "[a]", "-ac", "2", "-ar", "44100", "out/work/bgm.wav"])
 run(["ffmpeg", "-y", "-i", "out/work/video_voice.mp4", "-i", "out/work/bgm.wav",
      "-filter_complex", "[0:a]volume=1[v];[1:a]volume=0.1[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
-     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "out/ep02.mp4"])
+     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "out/ep01.mp4"])
 log.append("voice failures: " + str(len(bad)))
 log += bad
-open("out/render_log_ep02.txt", "w", encoding="utf-8").write("\n".join(log) + "\n")
+open("out/render_log.txt", "w", encoding="utf-8").write("\n".join(log) + "\n")
 print("\n".join(log), flush=True)
-print("ep01.mp4 bytes:", os.path.getsize("out/ep02.mp4"), flush=True)
+print("ep01.mp4 bytes:", os.path.getsize("out/ep01.mp4"), flush=True)
 if bad:
     sys.exit("voice failed: " + "; ".join(bad))
